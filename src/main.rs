@@ -192,8 +192,8 @@ fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_app_id("give-me-horde")
-            .with_inner_size([200.0, 490.0])
-            .with_min_inner_size([200.0, 480.0]),
+            .with_inner_size([300.0, 435.0])
+            .with_min_inner_size([300.0, 425.0]),
         ..Default::default()
     };
     eframe::run_native(
