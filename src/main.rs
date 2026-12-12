@@ -118,9 +118,9 @@ impl eframe::App for App {
 
                 // Status pill
                 let (text, color) = if running {
-                    ("●  RUNNING", GREEN)
+                    ("RUNNING", GREEN)
                 } else {
-                    ("●  STOPPED", MUTED)
+                    ("STOPPED", MUTED)
                 };
                 egui::Frame::new()
                     .fill(CARD)
@@ -128,7 +128,11 @@ impl eframe::App for App {
                     .corner_radius(CornerRadius::same(20))
                     .inner_margin(Margin::symmetric(12, 6))
                     .show(ui, |ui| {
-                        ui.label(RichText::new(text).size(15.0).strong().color(color));
+                        // The dot is drawn as a shape so we don't depend on any font
+                        // containing the "●" glyph.
+                        let resp = ui.label(RichText::new(text).size(15.0).strong().color(color));
+                        let dot = resp.rect.left_center() - Vec2::new(12.0, 0.0);
+                        ui.painter().circle_filled(dot, 4.5, color);
                     });
             });
 
@@ -179,7 +183,7 @@ impl eframe::App for App {
         ui.request_repaint_after(Duration::from_millis(100));
     }
 
-    fn on_exit(&mut self) {
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.stop();
     }
 }

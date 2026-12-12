@@ -4,7 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-eframe = "0.38.0"
+# OpenGL (glow) renderer instead of the default wgpu: smaller exe, and avoids a
+# windows-crate version clash in wgpu-hal 30.0.2 that breaks the Windows build.
+eframe = { version = "0.38.0", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
 # Wayland backend on Linux; the Windows backend is built in automatically on Windows.
 enigo = { version = "0.6.1", default-features = false, features = ["wayland"] }
 
