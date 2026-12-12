@@ -6,7 +6,7 @@ The interval was found by trial and error: anything shorter seems to get noticed
 
 ## Download
 
-Get the latest build from the [Releases page](https://github.com/<your-user>/<your-repo>/releases/latest):
+Get the latest build from the [Releases page](https://github.com/M-Komorek/giveMeHorde/releases/tag/v0.1.1):
 
 - **Windows:** `give-me-horde-windows-x86_64.exe`. Double-click to run.
 - **Linux:** `give-me-horde-linux-x86_64.tar.gz`. Extract and run `./enter_clicker`.
