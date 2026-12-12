@@ -1,9 +1,14 @@
 [package]
-name = "enter_bot"
+name = "enter_clicker"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-enigo = { version = "0.6.1", default-features = false, features = ["wayland"] }
 eframe = "0.38.0"
+# Wayland backend on Linux; the Windows backend is built in automatically on Windows.
+enigo = { version = "0.6.1", default-features = false, features = ["wayland"] }
 
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

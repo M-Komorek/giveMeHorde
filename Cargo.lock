@@ -986,7 +986,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "enter_bot"
+name = "enter_clicker"
 version = "0.1.0"
 dependencies = [
  "eframe",

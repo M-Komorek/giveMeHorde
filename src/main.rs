@@ -1,3 +1,6 @@
+// Hide the console window on Windows in release builds (double-click friendly).
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use eframe::egui::{self, Color32, CornerRadius, Margin, RichText, Vec2};
 use enigo::{Direction::Click, Enigo, Key, Keyboard, Settings};
 use std::{
