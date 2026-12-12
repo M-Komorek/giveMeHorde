@@ -1,0 +1,9 @@
+[package]
+name = "enter_bot"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+enigo = { version = "0.6.1", default-features = false, features = ["wayland"] }
+eframe = "0.38.0"
+
